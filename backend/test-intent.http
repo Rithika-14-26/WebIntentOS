@@ -1,0 +1,76 @@
+
+POST http://localhost:5000/api/interpret
+Content-Type: application/json
+
+{
+    "command": "Compare all three laptops and find the cheapest one."
+}
+
+
+###
+
+POST http://localhost:5000/api/workflow
+Content-Type: application/json
+
+{
+    "plan": {
+        "intent": "compare_products",
+        "target": "laptops",
+        "actions": [
+            "DISPLAY_COMPARISON",
+            "FIND_CHEAPEST"
+        ]
+    }
+}
+
+###
+
+POST http://localhost:5000/api/workflow
+Content-Type: application/json
+
+{
+    "plan": {
+        "intent": "compare_products",
+        "target": "laptops",
+        "actions": [
+            "DISPLAY_COMPARISON",
+            "FIND_CHEAPEST"
+        ]
+    }
+}
+
+
+###
+
+POST http://localhost:5000/api/execute
+Content-Type: application/json
+
+{
+    "workflow": [
+        {
+            "stepId": 1,
+            "action": "DISPLAY_COMPARISON",
+            "permission": "read"
+        },
+        {
+            "stepId": 2,
+            "action": "FIND_CHEAPEST",
+            "permission": "read"
+        }
+    ],
+    "laptops": [
+        {
+            "name": "MacBook Air M5",
+            "price": 137990
+        },
+        {
+            "name": "Dell XPS 13",
+            "price": 180990
+        },
+        {
+            "name": "HP Spectre x360",
+            "price": 161990
+        }
+    ]
+}
+
